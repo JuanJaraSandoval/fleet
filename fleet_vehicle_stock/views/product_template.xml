@@ -7,13 +7,15 @@
         <field name="model">product.template</field>
         <field name="inherit_id" ref="product.product_template_form_view" />
         <field name="arch" type="xml">
-            <field name="tracking" position="after">
+            <!-- tracking lives inside an unlabelled o_row with is_storable:
+                 give the checkbox its own labelled row below it -->
+            <xpath expr="//div[field[@name='tracking']]" position="after">
                 <field
                     name="create_fleet_vehicle"
-                    invisible="tracking != 'serial'"
-                    string="create fleet vehicle"
+                    invisible="not is_storable or tracking != 'serial'"
+                    groups="stock.group_production_lot"
                 />
-            </field>
+            </xpath>
             <xpath expr="//notebook" position="inside">
                 <page name="fleet" string="Fleet" groups="fleet.fleet_group_manager" />
             </xpath>
